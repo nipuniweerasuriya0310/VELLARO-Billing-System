@@ -996,10 +996,22 @@ td {
 
   .bill-preview {
     border: none;
-
     max-width: 100%;
-
     padding: 20px;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .reference-items thead {
+    display: table-header-group;
+  }
+
+  .reference-items tr,
+  .reference-summary,
+  .reference-thankyou {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
 
