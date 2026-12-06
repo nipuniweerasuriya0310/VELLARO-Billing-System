@@ -605,7 +605,9 @@ td {
 }
 
 .bill-preview {
-  overflow: hidden;
+  height: auto;
+  max-height: none;
+  overflow: visible;
 }
 
 .reference-items th {

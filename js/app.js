@@ -830,7 +830,7 @@ async function downloadBillPNG() {
     document.body.appendChild(exportBill);
 
     const exportWidth = exportBill.offsetWidth;
-    const exportHeight = exportBill.scrollHeight;
+    const exportHeight = Math.ceil(exportBill.getBoundingClientRect().height);
 
     const canvas = await html2canvas(exportBill, {
       scale: 3,
