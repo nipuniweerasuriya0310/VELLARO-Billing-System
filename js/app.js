@@ -851,8 +851,17 @@ async function downloadBillPNG() {
     );
     exportBill.style.height = `${exportHeight}px`;
 
+    const maxCanvasDimension = window.matchMedia("(max-width: 600px)").matches
+      ? 2048
+      : 4096;
+    const scale = Math.min(
+      3,
+      maxCanvasDimension / exportWidth,
+      maxCanvasDimension / exportHeight,
+    );
+
     const canvas = await html2canvas(exportBill, {
-      scale: 3,
+      scale,
       width: exportWidth,
       height: exportHeight,
       windowWidth: exportWidth,
