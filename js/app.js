@@ -830,7 +830,26 @@ async function downloadBillPNG() {
     document.body.appendChild(exportBill);
 
     const exportWidth = exportBill.offsetWidth;
-    const exportHeight = Math.ceil(exportBill.getBoundingClientRect().height);
+    const billBounds = exportBill.getBoundingClientRect();
+    const billStyle = getComputedStyle(exportBill);
+    const contentBottom = Array.from(exportBill.children).reduce(
+      (bottom, child) =>
+        Math.max(
+          bottom,
+          child.getBoundingClientRect().bottom - billBounds.top,
+        ),
+      0,
+    );
+    const exportHeight = Math.ceil(
+      Math.max(
+        exportBill.scrollHeight,
+        billBounds.height,
+        contentBottom +
+          (parseFloat(billStyle.paddingBottom) || 0) +
+          (parseFloat(billStyle.borderBottomWidth) || 0),
+      ),
+    );
+    exportBill.style.height = `${exportHeight}px`;
 
     const canvas = await html2canvas(exportBill, {
       scale: 3,
